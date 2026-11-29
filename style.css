@@ -268,9 +268,11 @@ a { color: var(--turquoise); }
   /* sur mobile, voile turquoise pour garder les textes lisibles sur la partie claire */
   .hero {
     background:
-      linear-gradient(rgba(21,149,166,.55), rgba(21,149,166,.75)),
+      linear-gradient(rgba(21,149,166,.2), rgba(21,149,166,.2)),
       url("images/background.jpeg") 15% center / cover,
       var(--turquoise);
   }
+  .hero__texte { text-shadow: 0 1px 3px rgba(0,50,60,.55), 0 2px 16px rgba(0,50,60,.55); }
+  .hero__logo { filter: drop-shadow(0 2px 8px rgba(0,50,60,.6)); }
   .marie__photo { max-width: 380px; margin-inline: auto; }
 }
