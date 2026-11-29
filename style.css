@@ -141,6 +141,9 @@ a { color: var(--turquoise); }
 /* ----- Soins ----- */
 .soins { background: var(--sable); padding-block: clamp(3rem, 7vw, 5rem); }
 .soins .titre-section, .soins .sous-titre { text-align: center; }
+/* 2e section (soins énergétiques) : fond crème pour la distinguer des massages */
+.soins--energie { background: var(--creme); }
+.soins--energie .energie { margin-top: 0; }
 .cartes {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.3rem;
@@ -164,10 +167,12 @@ a { color: var(--turquoise); }
 .energie__listes { display: grid; gap: 1.2rem; }
 .energie h4 { margin: 0 0 .4rem; color: var(--petrole); }
 .energie ul { margin: 0; padding: 0; list-style: none; }
-.energie li { padding-left: 1.4rem; position: relative; }
+.energie li { padding-left: 1.7rem; position: relative; }
+/* puce : le cercle doré du logo (images/puce.png) */
 .energie li::before {
-  content: ""; position: absolute; left: 0; top: .6em;
-  width: .6rem; height: .6rem; border-radius: 50%; border: 2px solid var(--or);
+  content: ""; position: absolute; left: 0; top: .35em;
+  width: 1.05em; height: 1.05em;
+  background: url("images/puce.png") center / contain no-repeat;
 }
 
 /* ----- Tarifs ----- */
