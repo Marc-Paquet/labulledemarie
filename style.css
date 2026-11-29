@@ -1,0 +1,276 @@
+/* ===== La Bulle de Marie ===== */
+:root {
+  --turquoise: #1595a6;
+  --petrole: #0d5560;
+  --nuit: #0b3940;
+  --or: #d9b25a;
+  --or-clair: #f1dc9f;
+  --creme: #faf6ef;
+  --sable: #f1e8da;
+  --texte: #24393d;
+  --texte-doux: #5a6f72;
+  --rayon: 18px;
+  --manuscrite: "Dancing Script", "Segoe Script", cursive;
+  --corps: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  font-family: var(--corps);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--texte);
+  background: var(--creme);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--turquoise); }
+
+.conteneur { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+
+/* ----- En-tête ----- */
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(21, 149, 166, .96);
+  backdrop-filter: blur(8px);
+}
+.entete__contenu {
+  width: min(1100px, 100% - 2.5rem); margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-block: .7rem; flex-wrap: wrap;
+}
+.entete__marque {
+  font-family: var(--manuscrite); font-size: 1.7rem; font-weight: 700;
+  color: #fff; text-decoration: none; line-height: 1;
+}
+.nav { display: flex; gap: .3rem 1.3rem; flex-wrap: wrap; align-items: center; }
+.nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; }
+.nav a:hover { color: var(--nuit); }
+.nav .nav__rdv {
+  background: var(--or); color: var(--nuit); padding: .35rem 1rem; border-radius: 999px;
+}
+.nav .nav__rdv:hover { background: var(--or-clair); color: var(--nuit); }
+
+/* bouton burger : caché sur grand écran */
+.burger {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 8px;
+  background: transparent; cursor: pointer;
+}
+.burger span {
+  display: block; height: 3px; border-radius: 2px; background: #fff;
+  transition: transform .25s, opacity .25s;
+}
+/* croix quand le menu est ouvert */
+.entete.ouvert .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.entete.ouvert .burger span:nth-child(2) { opacity: 0; }
+.entete.ouvert .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ----- Accueil ----- */
+.hero {
+  color: #fff;
+  background: url("images/background.jpeg") left center / cover, var(--turquoise);
+  /* remplit exactement l'écran sous le menu */
+  min-height: calc(100vh - var(--hauteur-entete, 59px));
+  min-height: calc(100svh - var(--hauteur-entete, 59px));
+  display: flex; align-items: center;
+  padding-block: 2rem;
+}
+.hero__contenu {
+  width: min(1100px, 100% - 2.5rem); margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  justify-items: center; text-align: center;
+}
+/* logo et textes sur la partie turquoise, à droite */
+.hero__logo, .hero__texte { grid-column: 2; }
+.hero__logo { width: auto; max-width: 300px; max-height: 38vh; margin-bottom: 1rem; filter: drop-shadow(0 2px 10px rgba(0,60,70,.35)); }
+.hero__texte { text-shadow: 0 1px 12px rgba(0,60,70,.35); }
+.hero .boutons { justify-content: center; }
+.hero .bouton { text-shadow: none; }
+.hero__surtitre {
+  font-family: var(--manuscrite); font-size: 1.9rem; color: var(--or-clair); margin: 0;
+}
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin: .3rem 0 1rem; font-weight: 700;
+}
+.hero__intro { font-size: 1.15rem; max-width: 34em; margin: 0 auto; color: #fff; }
+
+.boutons { display: flex; flex-wrap: wrap; gap: .8rem; }
+.bouton {
+  display: inline-block; padding: .8rem 1.5rem; border-radius: 999px;
+  font-weight: 700; text-decoration: none; transition: transform .15s, background .15s;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton--or { background: var(--or); color: var(--nuit); }
+.bouton--or:hover { background: var(--or-clair); }
+.bouton--clair { border: 2px solid rgba(255,255,255,.8); color: #fff; }
+.bouton--clair:hover { background: rgba(255,255,255,.12); }
+.bouton--turquoise { background: var(--turquoise); color: #fff; }
+.bouton--turquoise:hover { background: var(--petrole); }
+
+/* ----- Promo ----- */
+.promo { background: var(--turquoise); color: #fff; }
+.promo__contenu {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: .4rem 2rem; padding-block: 1rem; text-align: center;
+}
+.promo__titre { font-family: var(--manuscrite); font-size: 1.7rem; font-weight: 700; margin: 0; }
+.promo__liste { list-style: none; margin: 0; padding: 0; }
+.promo__liste s { opacity: .75; }
+.promo__prix { font-weight: 700; font-size: 1.15rem; color: #fff; }
+.promo__liste small { color: #fff; opacity: .9; white-space: nowrap; }
+
+/* ----- Philosophie ----- */
+.philo { text-align: center; max-width: 760px; padding-block: clamp(3rem, 7vw, 5rem); }
+.citation {
+  font-family: var(--manuscrite); font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: var(--turquoise); line-height: 1.3; margin: 0 0 1rem;
+}
+.philo p:last-child { color: var(--texte-doux); }
+
+/* ----- Titres ----- */
+.titre-section {
+  font-family: var(--manuscrite); font-weight: 700;
+  font-size: clamp(2.3rem, 5vw, 3.2rem); color: var(--petrole);
+  margin: 0 0 .5rem; line-height: 1.1;
+}
+.titre-section--clair { color: #fff; }
+.sous-titre { color: var(--texte-doux); margin: 0 0 2rem; }
+
+/* ----- Soins ----- */
+.soins { background: var(--sable); padding-block: clamp(3rem, 7vw, 5rem); }
+.soins .titre-section, .soins .sous-titre { text-align: center; }
+.cartes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.3rem;
+}
+.carte {
+  background: #fff; border-radius: var(--rayon); padding: 1.6rem 1.6rem 1.2rem;
+  box-shadow: 0 6px 22px rgba(13, 85, 96, .07);
+  border-top: 4px solid var(--or);
+}
+.carte h3 { margin: 0 0 .5rem; color: var(--petrole); font-size: 1.2rem; }
+.carte p { margin: 0; color: var(--texte-doux); font-size: 1rem; }
+
+.energie {
+  margin-top: 2.5rem; background: #fff; border-radius: var(--rayon);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem;
+  box-shadow: 0 6px 22px rgba(13, 85, 96, .07);
+}
+.energie h3 { font-family: var(--manuscrite); font-size: 2rem; color: var(--turquoise); margin: 0 0 .8rem; line-height: 1.2; }
+.energie__texte p { color: var(--texte-doux); }
+.energie__listes { display: grid; gap: 1.2rem; }
+.energie h4 { margin: 0 0 .4rem; color: var(--petrole); }
+.energie ul { margin: 0; padding: 0; list-style: none; }
+.energie li { padding-left: 1.4rem; position: relative; }
+.energie li::before {
+  content: ""; position: absolute; left: 0; top: .6em;
+  width: .6rem; height: .6rem; border-radius: 50%; border: 2px solid var(--or);
+}
+
+/* ----- Tarifs ----- */
+.tarifs {
+  background: linear-gradient(135deg, var(--petrole), var(--turquoise));
+  color: #fff; padding-block: clamp(3rem, 7vw, 5rem); text-align: center;
+}
+.tarifs__grille {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.5rem; margin-top: 1.5rem; text-align: left;
+}
+.tarif {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25);
+  border-radius: var(--rayon); padding: 1.6rem 1.8rem;
+}
+.tarif h3 { margin: 0 0 1rem; color: var(--or-clair); font-size: 1.25rem; }
+.tarif dl { margin: 0; }
+.tarif dl div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding-block: .6rem; border-bottom: 1px dashed rgba(255,255,255,.3);
+}
+.tarif dl div:last-child { border-bottom: 0; }
+.tarif dt small { display: block; opacity: .75; }
+.tarif dd { margin: 0; font-weight: 700; font-size: 1.3rem; white-space: nowrap; }
+.tarifs__note { margin: 1.5rem auto 0; max-width: 40em; opacity: .85; font-size: .95rem; }
+
+/* ----- Bon cadeau ----- */
+.cadeau {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+.cadeau__image { border-radius: var(--rayon); box-shadow: 0 10px 30px rgba(13,85,96,.18); }
+
+/* ----- Marie ----- */
+.marie { background: var(--sable); padding-block: clamp(3rem, 7vw, 5rem); }
+.marie__contenu {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
+}
+.marie__photo {
+  border-radius: 200px 200px var(--rayon) var(--rayon);
+  border: 6px solid #fff; box-shadow: 0 10px 30px rgba(13,85,96,.15);
+  max-height: 560px; width: 100%; object-fit: cover; object-position: top;
+}
+.marie__texte p:last-child { font-family: var(--manuscrite); font-size: 1.6rem; color: var(--turquoise); }
+
+/* ----- Contact ----- */
+.contact { background: var(--nuit); color: #e6f2f3; padding-block: clamp(3rem, 7vw, 5rem); }
+.contact__contenu {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
+}
+.contact__infos { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+.contact__infos li { padding-block: .5rem; border-bottom: 1px solid rgba(255,255,255,.12); }
+.contact__infos span {
+  display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--or);
+}
+.contact__infos a { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.contact__photo { border-radius: var(--rayon); }
+
+/* ----- Pied de page ----- */
+.pied { background: var(--turquoise); color: #fff; font-size: .9rem; text-align: center; padding-block: 2rem; }
+.pied p { margin: .3rem 0; }
+.pied a { color: #fff; font-weight: 700; }
+.pied a:hover { color: var(--nuit); }
+.pied__mention { font-size: .8rem; opacity: .9; max-width: 46em; margin-inline: auto !important; }
+
+/* ----- Mobile ----- */
+@media (max-width: 800px) {
+  .hero__contenu, .energie, .cadeau, .marie__contenu, .contact__contenu { grid-template-columns: 1fr; }
+  /* écran étroit : on masque le nom dans le menu, le logo est déjà visible sur l'accueil */
+  .entete__marque { display: none; }
+  .entete__contenu { justify-content: flex-end; padding-block: .5rem; }
+  /* menu fermé : pas de barre, seul le bouton burger flotte au-dessus de la page */
+  .entete {
+    position: fixed; left: 0; right: 0;
+    top: env(safe-area-inset-top, 0px);
+    background: transparent; backdrop-filter: none;
+  }
+  .entete.ouvert { background: var(--turquoise); }
+  .hero { min-height: 100vh; min-height: 100svh; }
+  html { scroll-padding-top: 0; }
+  /* menu burger */
+  .burger { display: flex; background: var(--turquoise); border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+  .entete.ouvert .burger { box-shadow: none; }
+  .nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: center; gap: .3rem;
+    background: var(--turquoise); padding: .5rem 1rem 1.5rem;
+    box-shadow: 0 12px 20px rgba(0,0,0,.15);
+  }
+  .entete.ouvert .nav { display: flex; }
+  .nav a { font-size: 1.15rem; padding: .5rem 1rem; }
+  .nav .nav__rdv { margin-top: .5rem; padding: .5rem 1.6rem; }
+  .hero__logo, .hero__texte { grid-column: 1; }
+  .hero__logo { max-width: 240px; }
+  /* sur mobile, voile turquoise pour garder les textes lisibles sur la partie claire */
+  .hero {
+    background:
+      linear-gradient(rgba(21,149,166,.55), rgba(21,149,166,.75)),
+      url("images/background.jpeg") 15% center / cover,
+      var(--turquoise);
+  }
+  .marie__photo { max-width: 380px; margin-inline: auto; }
+}

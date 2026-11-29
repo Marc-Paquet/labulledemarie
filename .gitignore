@@ -1,0 +1,12 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+*~
+
+# Fichiers temporaires de test
+_test*.html
+
+# Images qui ne sont plus utilisées par le site
+images/ambiance.jpg
+images/logo.png
+images/LogoLaBulleDeMarie.jpeg
