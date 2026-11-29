@@ -210,10 +210,12 @@ a { color: var(--turquoise); }
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
 }
+/* photo de Marie dans une bulle : rond avec contour blanc */
 .marie__photo {
-  border-radius: 200px 200px var(--rayon) var(--rayon);
-  border: 6px solid #fff; box-shadow: 0 10px 30px rgba(13,85,96,.15);
-  max-height: 560px; width: 100%; object-fit: cover; object-position: top;
+  width: 100%; max-width: 420px; aspect-ratio: 1; justify-self: center;
+  border-radius: 50%; object-fit: cover; object-position: center 30%;
+  border: 6px solid #fff;
+  box-shadow: 0 12px 34px rgba(13,85,96,.2);
 }
 .marie__texte p:last-child { font-family: var(--manuscrite); font-size: 1.6rem; color: var(--turquoise); }
 
@@ -276,7 +278,7 @@ a { color: var(--turquoise); }
   }
   .hero__texte { text-shadow: 0 1px 3px rgba(0,50,60,.55), 0 2px 16px rgba(0,50,60,.55); }
   .hero__logo { filter: drop-shadow(0 2px 8px rgba(0,50,60,.6)); }
-  .marie__photo { max-width: 380px; margin-inline: auto; }
+  .marie__photo { max-width: 300px; margin-inline: auto; }
   /* tarifs sur téléphone : carte moins rembourrée, listes sans retrait, interligne serré */
   .tarif { padding: 1.2rem 1rem; }
   .tarif__groupe ul, .tarif__groupe li { margin: 0; padding-left: 0; text-indent: 0; }
