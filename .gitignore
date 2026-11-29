@@ -7,9 +7,9 @@ Thumbs.db
 _test*.html
 
 # Images qui ne sont plus utilisées par le site
-images/ambiance.jpg
-images/logo.png
-images/LogoLaBulleDeMarie.jpeg
+vitrine/images/ambiance.jpg
+vitrine/images/logo.png
+vitrine/images/LogoLaBulleDeMarie.jpeg
 
 # Exemples et références (non publiés)
 examples/
