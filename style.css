@@ -277,4 +277,8 @@ a { color: var(--turquoise); }
   .hero__texte { text-shadow: 0 1px 3px rgba(0,50,60,.55), 0 2px 16px rgba(0,50,60,.55); }
   .hero__logo { filter: drop-shadow(0 2px 8px rgba(0,50,60,.6)); }
   .marie__photo { max-width: 380px; margin-inline: auto; }
+  /* tarifs sur téléphone : carte moins rembourrée, listes sans retrait, interligne serré */
+  .tarif { padding: 1.2rem 1rem; }
+  .tarif__groupe ul, .tarif__groupe li { margin: 0; padding-left: 0; text-indent: 0; }
+  .tarif__groupe li { line-height: 1.35; padding-block: .25rem; }
 }
