@@ -1,7 +1,9 @@
 # La Bulle de Marie
 
-- `vitrine/` : site vitrine, publié sur https://marc-paquet.github.io/labulledemarie/
-- `application/` : application (en préparation, non publiée)
+Site vitrine de La Bulle de Marie, en ligne sur https://labulledemarie.be
+(hébergement Infomaniak).
 
-La publication de `vitrine/` est automatique à chaque envoi sur `main`
-(voir `.github/workflows/pages.yml`).
+- `vitrine/` : les fichiers du site (`index.html`, `style.css`, `images/`, `.htaccess`).
+
+La mise en ligne se fait à la main, en envoyant le contenu de `vitrine/`
+à la racine du site par le Web FTP du Manager Infomaniak.
