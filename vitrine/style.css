@@ -151,7 +151,7 @@ a { color: var(--turquoise); }
 .carte {
   background: #fff; border-radius: var(--rayon); padding: 1.6rem 1.6rem 1.2rem;
   box-shadow: 3px 3px 7px #E6BE4A;
-  
+  border: 1px solid var(--or);
 }
 .carte h3 { margin: 0 0 .5rem; color: var(--petrole); font-size: 1.2rem; }
 .carte p { margin: 0; color: var(--texte-doux); font-size: 1rem; }
