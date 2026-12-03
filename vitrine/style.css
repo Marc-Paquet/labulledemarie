@@ -162,7 +162,7 @@ a { color: var(--turquoise); }
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem;
   box-shadow: 0 6px 22px rgba(13, 85, 96, .07);
 }
-.energie h3 { font-family: var(--manuscrite); font-size: 2rem; color: var(--turquoise); margin: 0 0 .8rem; line-height: 1.2; }
+.energie h3 { font-family: var(--manuscrite); font-size: 2rem; color: var(--turquoise); margin: 0 0 .8rem; line-height: 1.2; text-align: center; }
 .energie__texte p { color: var(--texte-doux); }
 .energie__listes { display: grid; gap: 1.2rem; }
 .energie h4 { margin: 0 0 .4rem; color: var(--petrole); }
@@ -207,6 +207,7 @@ a { color: var(--turquoise); }
   gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
   padding-block: clamp(3rem, 7vw, 5rem);
 }
+.cadeau .titre-section, .marie .titre-section { text-align: center; }
 .cadeau__image { border-radius: var(--rayon); box-shadow: 0 10px 30px rgba(13,85,96,.18); }
 
 /* ----- Marie ----- */
@@ -222,7 +223,7 @@ a { color: var(--turquoise); }
   border: 6px solid #fff;
   box-shadow: 0 12px 34px rgba(13,85,96,.2);
 }
-.marie__texte p:last-child { font-family: var(--manuscrite); font-size: 1.6rem; color: var(--turquoise); }
+.marie__texte p:last-child { font-family: var(--manuscrite); font-size: 2rem; color: var(--turquoise); text-align: center; }
 
 /* ----- Contact ----- */
 .contact { background: var(--nuit); color: #e6f2f3; padding-block: clamp(3rem, 7vw, 5rem); }
