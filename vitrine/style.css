@@ -92,7 +92,7 @@ a { color: var(--turquoise); }
   font-family: var(--manuscrite); font-size: 1.9rem; color: var(--or-clair); margin: 0;
 }
 .hero h1 {
-  font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin: .3rem 0 1rem; font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin: .3rem 0 1rem; font-weight: 100;
 }
 .hero__intro { font-size: 1.15rem; max-width: 34em; margin: 0 auto; color: #fff; }
 
@@ -115,7 +115,7 @@ a { color: var(--turquoise); }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
   gap: .4rem 2rem; padding-block: 1rem; text-align: center;
 }
-.promo__titre { font-family: var(--manuscrite); font-size: 1.7rem; font-weight: 700; margin: 0; }
+.promo__titre { font-family: var(--manuscrite); font-size: 2.5rem; font-weight: 700; margin: 0; }
 .promo__liste { list-style: none; margin: 0; padding: 0; }
 .promo__liste s { opacity: .75; }
 .promo__prix { font-weight: 700; font-size: 1.15rem; color: #fff; }
@@ -136,11 +136,11 @@ a { color: var(--turquoise); }
   margin: 0 0 .5rem; line-height: 1.1;
 }
 .titre-section--clair { color: #fff; }
-.sous-titre { color: var(--texte-doux); margin: 0 0 2rem; }
+.sous-titre { color: var(--texte-doux); margin: 0 0 2rem; text-align: center !important; }
 
 /* ----- Soins ----- */
 .soins { background: var(--sable); padding-block: clamp(3rem, 7vw, 5rem); }
-.soins .titre-section, .soins .sous-titre { text-align: center; }
+.soins .titre-section, .soins .sous-titre { text-align: center !important; }
 /* 2e section (soins énergétiques) : fond crème pour la distinguer des massages */
 .soins--energie { background: var(--creme); }
 .soins--energie .energie { margin-top: 0; }
@@ -150,8 +150,8 @@ a { color: var(--turquoise); }
 }
 .carte {
   background: #fff; border-radius: var(--rayon); padding: 1.6rem 1.6rem 1.2rem;
-  box-shadow: 0 6px 22px rgba(13, 85, 96, .07);
-  border-top: 4px solid var(--or);
+  box-shadow: 3px 3px 7px #E6BE4A;
+  
 }
 .carte h3 { margin: 0 0 .5rem; color: var(--petrole); font-size: 1.2rem; }
 .carte p { margin: 0; color: var(--texte-doux); font-size: 1rem; }
