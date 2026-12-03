@@ -49,6 +49,7 @@ a { color: var(--turquoise); }
 .nav a:hover { color: var(--nuit); }
 .nav .nav__rdv {
   background: var(--or); color: var(--nuit); padding: .35rem 1rem; border-radius: 999px;
+  white-space: nowrap; font-weight: 800;
 }
 .nav .nav__rdv:hover { background: var(--or-clair); color: var(--nuit); }
 
