@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-03">
+  <link rel="stylesheet" href="style.css?v=2026-12-03b">
 </head>
 <body>
 
@@ -22,6 +22,7 @@
     <nav class="nav" id="menu" aria-label="Navigation principale">
       <a href="#massages">Les massages</a>
       <a href="#soins">Les soins</a>
+      <a href="#salle">La salle</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#bon-cadeau">Bon cadeau</a>
       <a href="#marie">Qui suis-je ?</a>
@@ -144,6 +145,42 @@
     </div>
   </section>
 
+  <!-- LA SALLE : carrousel de photos + vidéo -->
+  <section id="salle" class="salle">
+    <div class="conteneur">
+      <h2 class="titre-section">La salle</h2>
+      <p class="sous-titre">Un cocon chaleureux et apaisant, pensé pour que vous vous sentiez bien dès votre arrivée.</p>
+
+      <div class="salle__contenu">
+        <div class="carrousel" aria-roledescription="carrousel" aria-label="Photos de la salle de massage">
+          <div class="carrousel__piste" tabindex="0">
+            <figure class="carrousel__diapo"><img src="images/salle_massages/01-salle-table.jpg" alt="La table de massage devant le rideau, avec la lampe fleur et la commode aux bougies" width="1600" height="1067" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/02-salle-rideau-lampe.jpg" alt="Vue de la salle : rideau, lampe fleur allumée et commode aux bougies" width="1600" height="1067" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/03-salle-table-commode.jpg" alt="La table de massage préparée avec ses serviettes" width="1067" height="1600" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/04-salle-tableau-lampe.jpg" alt="La table de massage, le tableau doré et la lampe fleur" width="1067" height="1600" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/05-coin-detente.jpg" alt="Le coin détente, avec ses fauteuils et sa petite table à thé" width="1600" height="1067" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/06-lampe-fleur.jpg" alt="La lampe fleur allumée" width="1600" height="1067" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/07-bougies.jpg" alt="Bougies et photophores dorés sur la commode" width="1600" height="1067" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/08-bougies-miroir.jpg" alt="Bougies et miroir cuivré" width="1600" height="1067" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/09-etagere-amour.jpg" alt="Étagère décorée d’un bouquet séché et du mot « Amour »" width="1600" height="1067" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/10-massage-dos-salle.jpg" alt="Marie pendant un massage du dos" width="1600" height="1067" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/11-massage-dos.jpg" alt="Marie massant les épaules d’une cliente" width="1600" height="1067" loading="lazy"></figure>
+            <figure class="carrousel__diapo"><img src="images/salle_massages/12-massage-mains.jpg" alt="Les mains de Marie pendant un massage du dos" width="1600" height="1067" loading="lazy"></figure>
+          </div>
+          <button class="carrousel__fleche carrousel__fleche--prec" type="button" aria-label="Photo précédente">‹</button>
+          <button class="carrousel__fleche carrousel__fleche--suiv" type="button" aria-label="Photo suivante">›</button>
+          <div class="carrousel__points" role="group" aria-label="Choisir une photo"></div>
+        </div>
+
+        <video class="salle__video" controls muted loop playsinline preload="none"
+               poster="videos/salle-apercu.jpg" width="720" height="1280"
+               aria-label="Vidéo : visite de la salle de massage">
+          <source src="videos/salle.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
   <!-- TARIFS -->
   <section id="tarifs" class="tarifs">
     <div class="conteneur">
@@ -258,6 +295,39 @@
   }
   burger.addEventListener('click', () => basculerMenu(!entete.classList.contains('ouvert')));
   document.querySelectorAll('.nav a').forEach(lien => lien.addEventListener('click', () => basculerMenu(false)));
+
+  // carrousel « La salle » : flèches, points, et glisser au doigt (défilement natif)
+  document.querySelectorAll('.carrousel').forEach(carrousel => {
+    const piste = carrousel.querySelector('.carrousel__piste');
+    const diapos = [...piste.children];
+    const zonePoints = carrousel.querySelector('.carrousel__points');
+    const points = diapos.map((_, i) => {
+      const point = document.createElement('button');
+      point.type = 'button';
+      point.className = 'carrousel__point';
+      point.setAttribute('aria-label', 'Photo ' + (i + 1) + ' sur ' + diapos.length);
+      point.addEventListener('click', () => allerA(i));
+      zonePoints.appendChild(point);
+      return point;
+    });
+    const courante = () => Math.round(piste.scrollLeft / piste.clientWidth);
+    function allerA(i) {
+      i = (i + diapos.length) % diapos.length;   // on boucle aux deux bouts
+      piste.scrollTo({ left: i * piste.clientWidth, behavior: 'smooth' });
+    }
+    function majPoints() {
+      const i = courante();
+      points.forEach((p, j) => p.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    }
+    carrousel.querySelector('.carrousel__fleche--prec').addEventListener('click', () => allerA(courante() - 1));
+    carrousel.querySelector('.carrousel__fleche--suiv').addEventListener('click', () => allerA(courante() + 1));
+    piste.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); allerA(courante() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); allerA(courante() + 1); }
+    });
+    piste.addEventListener('scroll', () => requestAnimationFrame(majPoints), { passive: true });
+    majPoints();
+  });
 </script>
 </body>
 </html>

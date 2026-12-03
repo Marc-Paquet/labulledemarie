@@ -176,6 +176,59 @@ a { color: var(--turquoise); }
   background: url("images/puce.png") center / contain no-repeat;
 }
 
+/* ----- La salle : carrousel + vidéo ----- */
+.salle { background: var(--sable); padding-block: clamp(3rem, 7vw, 5rem); }
+.salle .titre-section { text-align: center; }
+/* colonnes 8/3 : le carrousel (3:2) et la vidéo (9:16) ont alors la même hauteur */
+.salle__contenu {
+  display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+  gap: 1.3rem; align-items: start;
+}
+.carrousel {
+  position: relative; border-radius: var(--rayon); overflow: hidden;
+  background: var(--nuit); border: 1px solid var(--or);
+  box-shadow: 3px 3px 7px var(--or);
+}
+.carrousel__piste {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; scrollbar-width: none; aspect-ratio: 3 / 2;
+}
+.carrousel__piste::-webkit-scrollbar { display: none; }
+.carrousel__piste:focus-visible { outline: 3px solid var(--or); outline-offset: -3px; }
+.carrousel__diapo { flex: 0 0 100%; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+/* contain : les photos verticales restent entières, sur fond sombre */
+.carrousel__diapo img { width: 100%; height: 100%; object-fit: contain; }
+.carrousel__fleche {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255,255,255,.85); color: var(--petrole);
+  font-size: 2rem; line-height: 1; padding: 0 0 .2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,.25); transition: background .15s;
+}
+.carrousel__fleche:hover { background: var(--or); color: var(--nuit); }
+.carrousel__fleche--prec { left: .7rem; }
+.carrousel__fleche--suiv { right: .7rem; }
+.carrousel__points {
+  position: absolute; left: 0; right: 0; bottom: .7rem;
+  display: flex; justify-content: center; flex-wrap: wrap; gap: .1rem;
+}
+/* zone cliquable de 24 px autour d'un point de 10 px */
+.carrousel__point {
+  width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+}
+.carrousel__point::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,.55); box-shadow: 0 0 4px rgba(0,0,0,.4);
+  transition: background .2s, transform .2s;
+}
+.carrousel__point[aria-current="true"]::before { background: var(--or); transform: scale(1.25); }
+.salle__video {
+  width: 100%; height: auto; aspect-ratio: 9 / 16; display: block;
+  border-radius: var(--rayon); background: var(--nuit); object-fit: cover;
+  border: 1px solid var(--or); box-shadow: 3px 3px 7px var(--or);
+}
+
 /* ----- Tarifs ----- */
 .tarifs {
   background: linear-gradient(135deg, var(--petrole), var(--turquoise));
@@ -286,6 +339,10 @@ a { color: var(--turquoise); }
   .hero__texte { text-shadow: 0 1px 3px rgba(0,50,60,.55), 0 2px 16px rgba(0,50,60,.55); }
   .hero__logo { filter: drop-shadow(0 2px 8px rgba(0,50,60,.6)); }
   .marie__photo { max-width: 300px; margin-inline: auto; }
+  /* la salle sur téléphone : carrousel puis vidéo, l'un sous l'autre */
+  .salle__contenu { grid-template-columns: 1fr; }
+  .salle__video { max-width: 300px; margin-inline: auto; }
+  .carrousel__fleche { width: 38px; height: 38px; font-size: 1.7rem; }
   /* tarifs sur téléphone : carte moins rembourrée, listes sans retrait, interligne serré */
   .tarif { padding: 1.2rem 1rem; }
   .tarif__groupe ul, .tarif__groupe li { margin: 0; padding-left: 0; text-indent: 0; }
