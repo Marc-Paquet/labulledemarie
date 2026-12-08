@@ -12,3 +12,9 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteCond %{HTTPS} off
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Une seule adresse pour Google : www.labulledemarie.be renvoie vers labulledemarie.be
+# (sinon Google voit deux sites identiques).
+RewriteCond %{HTTP_HOST} ^www\.labulledemarie\.be$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://labulledemarie.be%{REQUEST_URI} [R=301,L]
