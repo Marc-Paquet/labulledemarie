@@ -13,3 +13,9 @@ vitrine/images/LogoLaBulleDeMarie.jpeg
 
 # Exemples et références (non publiés)
 examples/
+
+# Fichiers générés et secrets de l'application
+node_modules/
+dist/
+.angular/
+.env
